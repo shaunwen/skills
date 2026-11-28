@@ -48,7 +48,7 @@ Read the gathered notes and identify distillable items:
 - insights, patterns, gotchas worth keeping
 - open questions worth a `question_note`
 
-Classify each candidate into a zk note type from `.zk/templates/`: `problem_solution`, `investigation`, `question_note`, `default` (fact/insight), `evergreen` (rare - only mature ideas). Ignore ephemeral chatter, completed-task noise with no durable lesson, and pure status updates.
+Classify each candidate into a note type. Use the allowed `type` list in the vault's `AGENTS.md` or `CLAUDE.md` when it has one; otherwise the types in `.zk/templates/`: `problem_solution`, `investigation`, `question`, `how_to`, `reference`, `evergreen` (rare - only mature ideas), with `default` as a last resort. Ignore ephemeral chatter, completed-task noise with no durable lesson, and pure status updates.
 
 ## Step 3 - Dedupe against the vault
 
@@ -71,11 +71,14 @@ For each approved item create `zettelkasten/<kebab-slug>.md` following the match
 ```yaml
 ---
 title: <Title>
+type: <the type the candidate was classified as in Step 2, as the template writes it>
 created: <now, YYYY-MM-DDTHH:MM>
-tags: [<topic tags, e.g. payments, tech, devtools>]
-status: seedling
+tags: [<2-5 topic tags, e.g. payments, devtools>]
+status: <the template's starting status, usually seedling>
 ---
 ```
+
+If the vault's `AGENTS.md` or `CLAUDE.md` defines a frontmatter layout, allowed `type` values or tag rules, those win over this block. Never change `status` on an existing note; list promotion candidates in the period summary instead.
 
 Rules:
 - kebab-case slug filenames, matching existing vault style.
@@ -118,7 +121,16 @@ Merged daily notes for <first date>..<latest date>.
 
 ## Step 7 - Write the period summary
 
-**Weekly** (`weekly` or short range): create `reviews/YYYY-MM-DD-weekly-review.md` (date = period end) using `.zk/templates/weekly_review.md` structure and frontmatter (`type: weekly_review`, `status: seedling`, `domain: meta`, `tags: [review]`). Fill the sections from what the period actually contained: problems solved (link the zettels), question triage, notes deserving distillation/evergreen promotion, repeated patterns, system improvements. Prepend a short `## Week in summary` paragraph: 3-6 sentences on what the week was about.
+**Weekly** (`weekly` or short range): create `reviews/YYYY-MM-DD-weekly-review.md` (date = period end) using `.zk/templates/weekly_review.md` structure and frontmatter (`title`, `type: weekly_review`, `status: seedling`, `tags: [review]`). Fill the sections from what the period actually contained: problems solved (link the zettels), question triage, notes deserving distillation/evergreen promotion, repeated patterns, system improvements. Prepend a short `## Week in summary` paragraph: 3-6 sentences on what the week was about.
+
+**Promotion proposals (weekly and monthly).** Notes are only promoted by the owner, so the summary proposes and never edits `status`. Fill the template's promotion section ("Which notes should become evergreen?" in the weekly template) with 3-5 candidates chosen on evidence, not on topic:
+
+- inbound links: `zk list --link-to <note> --format path --quiet | wc -l`. Three or more links from other zettels is a strong signal.
+- reuse: the note was linked from a daily note, review or new zettel in this period.
+- growth: the file was edited on a later day than its `created` date (`git log --format=%ad --date=short -- <file> | sort -u | wc -l`, or mtime when history is squashed).
+- shape: a `seedling` that already has a summary, worked detail and links is ready for `budding`; a `budding` note that states a general principle and is linked from several contexts is ready for `evergreen`.
+
+Write each candidate as `- [ ] [[note]] - seedling -> budding: <evidence in a few words>`. Skip `moc`, review and daily notes. If nothing qualifies, say so in one line and do not pad the list.
 
 **Monthly** (`monthly` or long range): create `reviews/YYYY-MM-monthly-review.md` with the same frontmatter shape but `type: monthly_review` and `tags: [review, monthly]`. Sections:
 

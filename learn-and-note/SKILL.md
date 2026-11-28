@@ -1,6 +1,6 @@
 ---
 name: learn-and-note
-description: Learn from a resource (YouTube video, article or web URL, PDF or local file, or the current conversation) and write a concise zettelkasten note in the notes vault, matching its conventions and wiring it into the graph. Add the `visual` flag (e.g. `/learn-and-note visual <url>`) to also build a visual HTML page, store it in the vault's Files/ folder and link it from the note. Use when the user invokes /learn-and-note, or says "learn this", "take notes on", "make a note from this video/article/file", with or without asking for a visual.
+description: Learn from a resource (YouTube video, article or web URL, PDF or local file, or the current conversation) and write a concise zettelkasten note in the notes vault, matching its conventions and wiring it into the graph. Add `personal` or `work` (e.g. `/learn-and-note work <url>`) to pick the vault from any session. Add the `visual` flag (e.g. `/learn-and-note visual <url>`) to also build a visual HTML page, store it in the vault's Files/ folder and link it from the note. Use when the user invokes /learn-and-note, or says "learn this", "take notes on", "make a note from this video/article/file", with or without asking for a visual.
 ---
 
 # Learn and Note
@@ -11,11 +11,20 @@ Turn one resource into a durable note in the notes vault. By default create **on
 
 - **Resource**: a URL (YouTube or web page), a local file path (md, pdf, txt, html, code), or "this"/"the above" meaning the current conversation.
 - **Visual opt-in**: true when the arguments contain the flag `visual` (also accepted: `v`, `-v`, `--visual`) as a standalone word anywhere, e.g. `/learn-and-note visual <url>` or `/learn-and-note <url> visual`. Also true when the user asks in plain words for a visual, visualisation, diagram or HTML page. Strip the flag before treating the rest as the resource. Otherwise do not create one and do not offer one unprompted beyond a single closing line.
+- **Vault flag**: `personal` or `work` as a standalone word anywhere in the arguments (also accepted: `--vault personal`, `--vault work`) picks the vault whatever folder the session runs in. Strip it before treating the rest as the resource. A plain-words request ("save it to my work notes") counts too.
 - **Overrides**: an explicit target folder or extra tags from the user win over defaults.
 
 ## 2. Resolve the vault
 
-Vault root = explicit folder from the user, else `$NOTES_DIR`, else `$ZK_NOTEBOOK_DIR`. Stop and ask if none is set or the folder does not exist.
+Vault root, first match wins:
+
+1. An explicit folder from the user.
+2. The vault flag: `personal` -> `$NOTES_VAULT_PERSONAL`, `work` -> `$NOTES_VAULT_WORK`. If the flag is given and its variable is unset or the folder does not exist, stop and say which variable to set. Never fall through to another vault.
+3. `$NOTES_DIR`, else `$ZK_NOTEBOOK_DIR`.
+
+Stop and ask if nothing resolves or the folder does not exist.
+
+**Read the target vault's rules before writing.** If `<vault>/CLAUDE.md` or `<vault>/AGENTS.md` exists, read it and follow it for everything written into that vault, even when the session started in another folder and loaded different rules. A vault may require notes to be generalised (no employer, system, people or ticket details): then write the general lesson and leave those details out, whatever the source contains. If the source cannot yield a useful note under the vault's rules, say so and stop instead of writing.
 
 - Notes go in `<vault>/zettelkasten/`.
 - Visual pages go in `<vault>/Files/`.
@@ -38,7 +47,8 @@ Read the whole source before writing. Do not summarise from the title or the fir
 
 Before drafting, read 2-3 recent notes in `zettelkasten/` on a similar topic, preferring other notes made from external resources. Match:
 - filename style (kebab-case slug, usually naming the topic and author)
-- frontmatter keys and order. The current vault uses `title`, `created` (`YYYY-MM-DDTHH:MM`), `tags` (inline list), `status: seedling`
+- frontmatter keys and order. If the vault's `AGENTS.md` or `CLAUDE.md` defines a layout, allowed `type` values or tag rules, follow those. Otherwise use `title`, `type`, `created` (`YYYY-MM-DDTHH:MM`), `tags` (inline list), `status: seedling`
+- `type`: `reference` for a note made from an external resource. For a note made from the current conversation, pick the closest type the vault allows (e.g. `problem_solution`), else `reference`
 - section shape: H1 title, source line, Thesis, topic sections, Takeaways, Related
 
 Find related notes to link: grep `zettelkasten/` for the key concepts and pick the 2-5 closest notes plus the best-fitting MOC (`moc-*.md`).
@@ -50,8 +60,9 @@ Find related notes to link: grep `zettelkasten/` for the key concepts and pick t
 ```markdown
 ---
 title: <Title> (<Author>)
+type: reference
 created: <YYYY-MM-DDTHH:MM>
-tags: [<3-6 tags>]
+tags: [<2-5 tags>]
 status: seedling
 ---
 
@@ -101,7 +112,7 @@ Then add one line to the chosen MOC, next to related entries:
 
 ## 7. Respond
 
-- The paths to the note (and the visual, if made) and the MOC that was updated.
+- Which vault the note went to and how it was chosen (flag, explicit folder or environment), then the paths to the note (and the visual, if made) and the MOC that was updated.
 - 4-6 bullets with the key ideas.
 - Any assumptions or gaps (e.g. auto-generated captions, a paywalled article).
 - Do not commit. The vault has its own backup flow.

@@ -1,6 +1,6 @@
 # learn-and-note
 
-An agent-agnostic skill (for Claude Code, Codex, or any agent that reads markdown skills) that turns one resource into a concise zettelkasten note in the notes vault, matching the vault's existing conventions and linking it into the graph. The vault root is resolved from (in order): an explicit folder in the invocation, a `personal` or `work` vault flag, the `NOTES_DIR` env var, or `ZK_NOTEBOOK_DIR`; otherwise the skill asks.
+An agent-agnostic skill (for Claude Code, Codex, or any agent that reads markdown skills) that turns one resource into a concise zettelkasten note in the notes vault, matching the vault's existing conventions and linking it into the graph. The vault root is resolved from (in order): an explicit folder in the invocation, a `personal` or `work` vault flag, the vault the session is running in (the nearest folder at or above the working directory that contains `.zk/`), or `$ZK_NOTEBOOK_DIR`; otherwise the skill asks.
 
 ## Usage
 
@@ -22,7 +22,7 @@ export NOTES_VAULT_PERSONAL="$HOME/notes/personal"
 export NOTES_VAULT_WORK="$HOME/notes/work"
 ```
 
-Then `personal` or `work` (also `--vault personal`, `--vault work`) sends the note to that vault from any session, whatever `NOTES_DIR` and `ZK_NOTEBOOK_DIR` point to there. Without the flag the skill resolves the vault as before. If the flag's variable is unset, the skill stops and never falls back to another vault.
+Then `personal` or `work` (also `--vault personal`, `--vault work`) sends the note to that vault from any session, whichever vault the session is in and whatever `ZK_NOTEBOOK_DIR` points to. Without the flag the skill uses the vault the session is in, else `$ZK_NOTEBOOK_DIR`. If the flag's variable is unset, the skill stops and never falls back to another vault.
 
 Before writing, the skill reads the target vault's `CLAUDE.md` or `AGENTS.md` and follows it. This is what keeps a note saved to a personal vault from a work session free of company details, if that vault's rules ask for generalised notes.
 

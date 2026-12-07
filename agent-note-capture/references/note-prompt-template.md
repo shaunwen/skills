@@ -7,7 +7,9 @@ Turn `<SOURCE_CONTENT>` into a concise markdown note in the resolved target fold
 
 Folder rules:
 - Prefer an explicit folder supplied in the request.
-- Otherwise use the folder from `NOTES_DIR` (falling back to `ZK_NOTEBOOK_DIR`).
+- Otherwise a `personal` or `work` vault flag picks `$NOTES_VAULT_PERSONAL` or `$NOTES_VAULT_WORK`.
+- Otherwise use the vault the session is running in (the nearest folder at or above the working directory that contains `.zk/`), else `$ZK_NOTEBOOK_DIR`.
+- Read the target vault's `CLAUDE.md` or `AGENTS.md` and follow it.
 - Inspect nearby notes in that folder and follow the existing conventions for:
   - filename
   - frontmatter

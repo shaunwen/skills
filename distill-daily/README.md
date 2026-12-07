@@ -2,7 +2,7 @@
 
 An agent-agnostic skill (for Claude Code, Codex, or any agent that reads markdown skills) that turns raw captures in `DailyNotes/` of the notes vault into atomic zettelkasten notes, then writes a weekly or monthly review summary.
 
-The vault root is resolved from (in order): an explicit folder in the invocation, the `NOTES_DIR` env var (falling back to `ZK_NOTEBOOK_DIR`), or the current working directory if it looks like the vault; otherwise the skill asks.
+The vault root is resolved from (in order): an explicit folder in the invocation, a `personal` or `work` vault flag (`$NOTES_VAULT_PERSONAL`, `$NOTES_VAULT_WORK`), the vault the session is running in (the nearest folder at or above the working directory that contains `.zk/`), or `$ZK_NOTEBOOK_DIR`; otherwise the skill asks.
 
 ## Why
 

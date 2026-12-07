@@ -1,20 +1,20 @@
 ---
 name: agent-note-capture
-description: Capture durable markdown notes from active AI-agent work into a user-configured notes folder. Use when Codex or another agent should turn recent conversation, findings, commands, decisions, or troubleshooting into a concise note that matches local folder conventions, especially when the destination folder comes from an env var and the agent must infer filename, frontmatter, metadata, timestamp, and structure patterns from nearby notes.
+description: Capture durable markdown notes from active AI-agent work into the notes vault. Add `personal` or `work` (e.g. `/agent-note-capture personal`) to pick the vault from any session. Use when Codex or another agent should turn recent conversation, findings, commands, decisions, or troubleshooting into a concise note that matches local folder conventions, especially when the agent must infer filename, frontmatter, metadata, timestamp, and structure patterns from nearby notes.
 ---
 
 # Agent Note Capture
 
 ## Overview
 
-Create concise markdown notes from recent agent context without inventing a new note style. Resolve the destination folder from an env var or explicit override, inspect nearby notes to infer the local pattern, then write a compact reference note and return the final path when the user only wants file creation.
+Create concise markdown notes from recent agent context without inventing a new note style. Resolve the destination vault, inspect nearby notes to infer the local pattern, then write a compact reference note and return the final path when the user only wants file creation.
 
 ## Quick Start
 
 1. Resolve the target folder.
-   - Prefer an explicit user-supplied folder when present.
-   - Otherwise use `NOTES_DIR` (falling back to `ZK_NOTEBOOK_DIR`).
-   - Run `python scripts/resolve_target_folder.py` to confirm the effective folder.
+   - Follow the order in Folder Resolution below.
+   - Run `python scripts/resolve_target_folder.py` (add `--vault personal` or `--vault work` when the flag was given) to get the effective folder and how it was chosen.
+   - Read the target vault's `CLAUDE.md` or `AGENTS.md` before writing.
 2. Inspect nearby notes before drafting.
    - Run `python scripts/inspect_note_patterns.py "$TARGET_FOLDER"` for a compact summary.
    - If the summary is insufficient, manually inspect 2-4 nearby notes in the same folder.
@@ -26,22 +26,30 @@ Create concise markdown notes from recent agent context without inventing a new 
    - Add required tags from the request, plus a small number of inferred tags if they fit the local pattern.
 5. Respond appropriately.
    - If the user asked only for note creation, print only the final file path.
-   - Otherwise summarize what was created and call out any assumptions.
+   - Otherwise summarize what was created, say which vault it went to and how it was chosen, and call out any assumptions.
 
 ## Folder Resolution
 
-- Default env var: `NOTES_DIR` (falling back to `ZK_NOTEBOOK_DIR`)
-- Override rule: if the user explicitly names a folder, use that instead of the env var.
-- Failure rule: if neither an explicit folder nor `NOTES_DIR` (falling back to `ZK_NOTEBOOK_DIR`) is available, stop and ask for one.
-- Validate that the folder exists before writing. Do not create a new note system layout unless the user asked for that.
+First match wins:
 
-Use the resolver script:
+1. An explicit folder named by the user.
+2. The vault flag: `personal` -> `$NOTES_VAULT_PERSONAL`, `work` -> `$NOTES_VAULT_WORK`. If the flag is given and its variable is unset or the folder does not exist, stop and say which variable to set. Never fall through to another vault.
+3. The vault the session is running in: the nearest folder at or above the current working directory that contains `.zk/`.
+4. `$ZK_NOTEBOOK_DIR`.
+
+Otherwise stop and ask for a folder. Validate that the folder exists before writing. Do not create a new note system layout unless the user asked for that.
+
+The vault flag is `personal` or `work` as the first word of the arguments, or `--vault personal` / `--vault work` anywhere. A plain-words request ("save it to my personal notes") counts too. Strip the flag before reading the rest of the arguments. A `personal` or `work` elsewhere in the arguments is part of the note's subject, not a flag.
+
+Use the resolver script. It prints the folder on stdout and how it was chosen on stderr:
 
 ```bash
 python scripts/resolve_target_folder.py
+python scripts/resolve_target_folder.py --vault personal
 python scripts/resolve_target_folder.py --target-folder ~/notes/zettelkasten
-python scripts/resolve_target_folder.py --env-var MY_AGENT_NOTES_DIR
 ```
+
+**Read the target vault's rules before writing.** If `<vault>/CLAUDE.md` or `<vault>/AGENTS.md` exists, read it and follow it for everything written into that vault, even when the session started in another folder and loaded different rules. A vault may require notes to be generalised (no employer, system, people or ticket details): then write the general lesson and leave those details out, whatever the conversation contains. If the source cannot yield a useful note under the vault's rules, say so and stop instead of writing.
 
 ## Convention Inference
 

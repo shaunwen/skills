@@ -29,7 +29,20 @@ npx skills add https://github.com/shaunwen/skills --skill sonarqube-new-code-war
 | [notes-system-review](notes-system-review/SKILL.md) | Audit a notes vault (structure, links, staleness, secrets) and propose a plan-first set of improvements. |
 | [sonarqube-new-code-warning-fixer](sonarqube-new-code-warning-fixer/SKILL.md) | Analyze newly updated code with SonarQube MCP, list warnings, fix all warnings, and fix broken tests. |
 
-The notes skills resolve their target notes folder from the `NOTES_DIR` env var (falling back to `ZK_NOTEBOOK_DIR`) and assume a zk/Obsidian-style markdown vault.
+The notes skills assume a zk/Obsidian-style markdown vault and all pick it the same way. First match wins:
+
+1. An explicit folder named in the request.
+2. A `personal` or `work` flag, read from `$NOTES_VAULT_PERSONAL` or `$NOTES_VAULT_WORK`.
+3. The vault the session is running in: the nearest folder at or above the working directory that contains `.zk/`. This is the rule `zk` itself uses.
+4. `$ZK_NOTEBOOK_DIR`.
+
+With one vault, set only `ZK_NOTEBOOK_DIR`. With a personal and a work vault, also export the two `NOTES_VAULT_*` variables so either vault can be reached from any folder.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests
+```
 
 ## Skill Prerequisites
 

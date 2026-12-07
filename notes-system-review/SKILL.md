@@ -9,12 +9,25 @@ Audit the notes vault and propose actions. **Read-only until the user approves a
 
 ## Vault root resolution
 
-Resolve the vault root in this order:
+First match wins:
 
-1. An explicit folder named by the user in the invocation.
-2. The `NOTES_DIR` environment variable, falling back to `ZK_NOTEBOOK_DIR` if unset (`echo "${NOTES_DIR:-$ZK_NOTEBOOK_DIR}"`).
-3. If the current working directory looks like the vault (contains `.zk/` and `zettelkasten/`), use it.
-4. Otherwise stop and ask the user for the vault path.
+1. An explicit folder named by the user.
+2. The vault flag: `personal` -> `$NOTES_VAULT_PERSONAL`, `work` -> `$NOTES_VAULT_WORK`. If the flag is given and its variable is unset or the folder does not exist, stop and say which variable to set. Never fall through to another vault.
+3. The vault the session is running in: the nearest folder at or above the current working directory that contains `.zk/`.
+4. `$ZK_NOTEBOOK_DIR`.
+
+Otherwise stop and ask the user for the vault path. Do not guess or create a layout.
+
+Steps 3 and 4 in one command:
+
+```bash
+d="$PWD"; while [ "$d" != / ] && [ ! -d "$d/.zk" ]; do d="$(dirname "$d")"; done
+if [ -d "$d/.zk" ]; then echo "$d"; else echo "$ZK_NOTEBOOK_DIR"; fi
+```
+
+The vault flag is `personal` or `work` as the first word of the arguments, or `--vault personal` / `--vault work` anywhere. A plain-words request ("save it to my personal notes") counts too. Strip the flag before reading the rest of the arguments.
+
+When the resolved vault is not the folder the session started in, read `<vault>/CLAUDE.md` or `<vault>/AGENTS.md` first and follow it for everything written there.
 
 Validate the folder exists before proceeding.
 

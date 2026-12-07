@@ -1,6 +1,6 @@
 # notes-system-review
 
-An agent-agnostic skill (for Claude Code, Codex, or any agent that reads markdown skills) that audits the notes vault and proposes improvements. The vault root is resolved from (in order): an explicit folder in the invocation, the `NOTES_DIR` env var (falling back to `ZK_NOTEBOOK_DIR`), or the current working directory if it looks like the vault; otherwise the skill asks. It is plan-first: the audit is read-only, findings and a numbered action plan are presented for review, and nothing is changed until specific items are approved. It assumes a zk + Obsidian vault layout (zettelkasten/ with moc-* notes, DailyNotes/, work/, reviews/, seedling/budding/evergreen statuses) - adjust folder names to your own vault.
+An agent-agnostic skill (for Claude Code, Codex, or any agent that reads markdown skills) that audits the notes vault and proposes improvements. The vault root is resolved from (in order): an explicit folder in the invocation, a `personal` or `work` vault flag (`$NOTES_VAULT_PERSONAL`, `$NOTES_VAULT_WORK`), the vault the session is running in (the nearest folder at or above the working directory that contains `.zk/`), or `$ZK_NOTEBOOK_DIR`; otherwise the skill asks. It is plan-first: the audit is read-only, findings and a numbered action plan are presented for review, and nothing is changed until specific items are approved. It assumes a zk + Obsidian vault layout (zettelkasten/ with moc-* notes, DailyNotes/, work/, reviews/, seedling/budding/evergreen statuses) - adjust folder names to your own vault.
 
 ## Usage
 

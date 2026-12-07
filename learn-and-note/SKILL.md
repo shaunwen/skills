@@ -20,9 +20,17 @@ Vault root, first match wins:
 
 1. An explicit folder from the user.
 2. The vault flag: `personal` -> `$NOTES_VAULT_PERSONAL`, `work` -> `$NOTES_VAULT_WORK`. If the flag is given and its variable is unset or the folder does not exist, stop and say which variable to set. Never fall through to another vault.
-3. `$NOTES_DIR`, else `$ZK_NOTEBOOK_DIR`.
+3. The vault the session is running in: the nearest folder at or above the current working directory that contains `.zk/`.
+4. `$ZK_NOTEBOOK_DIR`.
 
 Stop and ask if nothing resolves or the folder does not exist.
+
+Steps 3 and 4 in one command:
+
+```bash
+d="$PWD"; while [ "$d" != / ] && [ ! -d "$d/.zk" ]; do d="$(dirname "$d")"; done
+if [ -d "$d/.zk" ]; then echo "$d"; else echo "$ZK_NOTEBOOK_DIR"; fi
+```
 
 **Read the target vault's rules before writing.** If `<vault>/CLAUDE.md` or `<vault>/AGENTS.md` exists, read it and follow it for everything written into that vault, even when the session started in another folder and loaded different rules. A vault may require notes to be generalised (no employer, system, people or ticket details): then write the general lesson and leave those details out, whatever the source contains. If the source cannot yield a useful note under the vault's rules, say so and stop instead of writing.
 
@@ -112,7 +120,7 @@ Then add one line to the chosen MOC, next to related entries:
 
 ## 7. Respond
 
-- Which vault the note went to and how it was chosen (flag, explicit folder or environment), then the paths to the note (and the visual, if made) and the MOC that was updated.
+- Which vault the note went to and how it was chosen (explicit folder, flag, the vault the session is in, or `$ZK_NOTEBOOK_DIR`), then the paths to the note (and the visual, if made) and the MOC that was updated.
 - 4-6 bullets with the key ideas.
 - Any assumptions or gaps (e.g. auto-generated captions, a paywalled article).
 - Do not commit. The vault has its own backup flow.

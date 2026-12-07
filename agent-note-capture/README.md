@@ -4,11 +4,21 @@ An agent-agnostic skill (for Claude Code, Codex, or any agent that reads markdow
 
 ## Target folder resolution
 
-In order: an explicit user-supplied folder, the `NOTES_DIR` env var, then `ZK_NOTEBOOK_DIR` as fallback. If none is available the skill stops and asks. Confirm with:
+First match wins:
+
+1. An explicit user-supplied folder.
+2. A `personal` or `work` vault flag, read from `$NOTES_VAULT_PERSONAL` or `$NOTES_VAULT_WORK`. If its variable is unset the skill stops; it never falls back to another vault.
+3. The vault the session is running in: the nearest folder at or above the working directory that contains `.zk/`.
+4. `$ZK_NOTEBOOK_DIR`.
+
+If none is available the skill stops and asks. Confirm with:
 
 ```bash
 python scripts/resolve_target_folder.py
+python scripts/resolve_target_folder.py --vault personal
 ```
+
+Before writing, the skill reads the target vault's `CLAUDE.md` or `AGENTS.md` and follows it, so a note saved to a personal vault from a work session stays free of company details if that vault's rules ask for generalised notes.
 
 ## What it does
 

@@ -104,7 +104,7 @@ Then add one line to the chosen MOC, next to related entries:
 
 ## 6. Visual page (opt-in only)
 
-1. Load the `visual-explainer` skill if it is available, for design guidance. Otherwise follow the rules below directly.
+1. For the core-model diagram, load the `diagram-design` skill if it is available and use it to draw the inline SVG. Otherwise follow the rules below directly.
 2. Write a single self-contained HTML file to `<vault>/Files/<slug>.html` (same slug as the note). If a tool generates the page elsewhere, copy it into `Files/` and use that copy.
 3. Page requirements:
    - A `<title>` of 2-4 words, plus a favicon as an inline SVG data URI.

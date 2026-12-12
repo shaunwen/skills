@@ -32,7 +32,7 @@ Before writing, the skill reads the target vault's `CLAUDE.md` or `AGENTS.md` an
 2. Reads 2-3 similar notes to match filename style, frontmatter and section shape, and finds related notes and the best-fitting `moc-*` note.
 3. Writes `zettelkasten/<slug>.md`: source line, Thesis, topic sections, Takeaways, Related.
 4. Adds a one-line entry to the chosen MOC.
-5. With `visual`: writes a self-contained `Files/<slug>.html` page (light and dark mode, phone-friendly), links it from the note and opens it. Uses the `visual-explainer` skill for design guidance if it's installed.
+5. With `visual`: writes a self-contained `Files/<slug>.html` page (light and dark mode, phone-friendly), links it from the note and opens it. Uses the `diagram-design` skill for the diagram if it's installed.
 
 ## Prerequisites
 

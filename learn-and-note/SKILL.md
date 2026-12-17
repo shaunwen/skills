@@ -1,6 +1,6 @@
 ---
 name: learn-and-note
-description: Learn from a resource (YouTube video, article or web URL, PDF or local file, or the current conversation) and write a concise zettelkasten note in the notes vault, matching its conventions and wiring it into the graph. Add `personal` or `work` (e.g. `/learn-and-note work <url>`) to pick the vault from any session. Add the `visual` flag (e.g. `/learn-and-note visual <url>`) to also build a visual HTML page, store it in the vault's Files/ folder and link it from the note. Use when the user invokes /learn-and-note, or says "learn this", "take notes on", "make a note from this video/article/file", with or without asking for a visual.
+description: Learn from a resource (YouTube video, article or web URL, PDF or local file, or the current conversation) and write a concise zettelkasten note in the notes vault, matching its conventions and wiring it into the graph. Add `personal` or `work` (e.g. `/learn-and-note work <url>`) to pick the vault from any session. Add the `visual` flag (e.g. `/learn-and-note visual <url>`) to also build a visual HTML page, store it in the vault's files/ folder and link it from the note. Use when the user invokes /learn-and-note, or says "learn this", "take notes on", "make a note from this video/article/file", with or without asking for a visual.
 ---
 
 # Learn and Note
@@ -35,7 +35,7 @@ if [ -d "$d/.zk" ]; then echo "$d"; else echo "$ZK_NOTEBOOK_DIR"; fi
 **Read the target vault's rules before writing.** If `<vault>/CLAUDE.md` or `<vault>/AGENTS.md` exists, read it and follow it for everything written into that vault, even when the session started in another folder and loaded different rules. A vault may require notes to be generalised (no employer, system, people or ticket details): then write the general lesson and leave those details out, whatever the source contains. If the source cannot yield a useful note under the vault's rules, say so and stop instead of writing.
 
 - Notes go in `<vault>/zettelkasten/`.
-- Visual pages go in `<vault>/Files/`.
+- Visual pages go in `<vault>/files/`.
 
 If the vault uses different folders, follow what is there rather than creating a new layout.
 
@@ -105,7 +105,7 @@ Then add one line to the chosen MOC, next to related entries:
 ## 6. Visual page (opt-in only)
 
 1. For the core-model diagram, load the `diagram-design` skill if it is available and use it to draw the inline SVG. Otherwise follow the rules below directly.
-2. Write a single self-contained HTML file to `<vault>/Files/<slug>.html` (same slug as the note). If a tool generates the page elsewhere, copy it into `Files/` and use that copy.
+2. Write a single self-contained HTML file to `<vault>/files/<slug>.html` (same slug as the note). If a tool generates the page elsewhere, copy it into `files/` and use that copy.
 3. Page requirements:
    - A `<title>` of 2-4 words, plus a favicon as an inline SVG data URI.
    - Colour tokens on `:root`, a dark-mode override under `@media (prefers-color-scheme: dark)`, and an explicit `body` background.
@@ -114,9 +114,9 @@ Then add one line to the chosen MOC, next to related entries:
    - Show the source's structure visually: the core model as an inline SVG diagram, frameworks as cards or steps, comparisons as split bars or tables, then a bottom-line card. Don't just paste the note's text into a page.
    - A header with the source link and the note's path.
 4. Link the visual from the note directly under the source line:
-   `- Visual page: [Files/<slug>.html](../Files/<slug>.html)`
+   `- Visual page: [files/<slug>.html](../files/<slug>.html)`
 5. Mention the visual in the MOC hook ("..., with a visual page").
-6. Open it: `open <vault>/Files/<slug>.html`.
+6. Open it: `open <vault>/files/<slug>.html`.
 
 ## 7. Respond
 

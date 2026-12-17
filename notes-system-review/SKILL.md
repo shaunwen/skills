@@ -35,7 +35,7 @@ Validate the folder exists before proceeding.
 
 Delegate broad scanning to an Explore agent where useful. Cover:
 
-1. **Structure**: folders, note counts per folder, stray root files, empty folders, single-file folders. Flag overlap (same topic living in multiple folders) against the intended layout: `zettelkasten/` (atomic notes + `moc-*`), `DailyNotes/` (daily captures, monthly-merged), `work/` (dated work logs), `reviews/` (weekly/monthly reviews), `design/`, `Personal/`, `Resources/`, `Files/`.
+1. **Structure**: folders, note counts per folder, stray root files, empty folders, single-file folders. Flag overlap (same topic living in multiple folders) against the intended layout: `zettelkasten/` (atomic notes + `moc-*`), `daily-notes/` (daily captures, monthly-merged), `work/` (dated work logs), `reviews/` (weekly/monthly reviews), `design/`, `personal/`, `resources/`, `files/`.
 2. **Graph health**: share of zettel notes with outgoing `[[wikilinks]]`; true orphans (no inbound links); MOCs with zero outgoing links; whether `moc-home.md` lists all MOCs. Use `zk list --format ...`, or Grep.
 3. **Dead links**: unresolved `[[targets]]`. IMPORTANT vault convention: dangling links are often intentional placeholders for unwritten notes. Only flag spelling-drift near-misses (a very similar filename exists) and false positives (code in unfenced blocks - verify fencing with an awk fence-state check before flagging; links inside fenced blocks or backticks are fine).
 4. **Frontmatter and conventions**: notes missing frontmatter/tags; off-vocabulary `status:` values (valid: seedling, budding, evergreen); non-kebab-case filenames; empty `tags:` lines.

@@ -5,7 +5,7 @@ description: Distill captured daily notes from the notes vault into atomic zette
 
 # Distill Daily Notes
 
-Turn raw captures in `DailyNotes/` into atomic zettelkasten notes wired into the graph, then write a period summary.
+Turn raw captures in `daily-notes/` into atomic zettelkasten notes wired into the graph, then write a period summary.
 
 ## Vault root resolution
 
@@ -29,7 +29,7 @@ The vault flag is `personal` or `work` as the first word of the arguments, or `-
 
 When the resolved vault is not the folder the session started in, read `<vault>/CLAUDE.md` or `<vault>/AGENTS.md` first and follow it for everything written there.
 
-Validate the resolved folder exists and contains `DailyNotes/` and `zettelkasten/` before proceeding.
+Validate the resolved folder exists and contains `daily-notes/` and `zettelkasten/` before proceeding.
 
 ## Arguments
 
@@ -41,10 +41,10 @@ Parse the invocation argument, after stripping any vault flag:
 
 ## Step 1 - Gather source notes
 
-A daily note belongs to the period if either its filename date (`DailyNotes/YYYY-MM-DD.md`) or its frontmatter `created` date falls in range. Caveat: some files are monthly merges (title like `# 2026-08` with entries spanning the month) - include a monthly-merge file if its month overlaps the period, and only distill the entries that fall inside the period when entries are dated.
+A daily note belongs to the period if either its filename date (`daily-notes/YYYY-MM-DD.md`) or its frontmatter `created` date falls in range. Caveat: some files are monthly merges (title like `# 2026-08` with entries spanning the month) - include a monthly-merge file if its month overlaps the period, and only distill the entries that fall inside the period when entries are dated.
 
 ```bash
-ls DailyNotes/           # filename dates
+ls daily-notes/           # filename dates
 ```
 
 For `monthly`, also gather `reviews/*-weekly-review.md` in range.

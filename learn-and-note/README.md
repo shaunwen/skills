@@ -34,7 +34,7 @@ Before writing, the skill reads the target vault's `CLAUDE.md` or `AGENTS.md` an
 3. Writes `zettelkasten/<slug>.md`: source line, Thesis, topic sections, Takeaways, Related.
 4. Adds a one-line entry to the chosen MOC.
 5. With `mindmap` or `visual`: draws a Buzan-style mind map of the source with `scripts/buzan_mindmap.py`, saves it as `mindmaps/<slug>.svg` and embeds it in the note.
-6. With `visual`: writes a self-contained `files/<slug>.html` page (light and dark mode, phone-friendly) with the mind map at the top, links it from the note and opens it. Uses the `diagram-design` skill for the diagram if it's installed.
+6. With `visual`: writes a self-contained `files/<slug>.html` page (light and dark mode, phone-friendly) with the mind map at the top, links it from the note and opens it. Uses the `visual-explainer` skill for design guidance if it's installed.
 
 ### The mind map
 

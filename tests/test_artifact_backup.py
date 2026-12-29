@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "claude-artifacts-backup" / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backup-artifacts" / "scripts"))
 
 import artifact_backup  # noqa: E402
 

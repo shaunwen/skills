@@ -1,9 +1,9 @@
 ---
-name: claude-artifacts-backup
+name: backup-artifacts
 description: Back up the user's Claude artifacts (published web pages, Claude Docs, Data dashboards, Designs) from claude.ai to a local folder, fetching only what is new or changed since the last backup. Use whenever the user wants to back up, save, download, export or sync their Claude artifacts or Claude Docs to disk, asks whether their artifacts are backed up, or wants the artifact backup brought up to date, even if they don't say "skill". Not for chats, Claude Code sessions or claude-mem.
 ---
 
-# Claude artifacts backup
+# Back up Claude artifacts
 
 Artifacts live in the user's claude.ai account, and only Claude can call the connectors that read them. So the work is shared: you make read-only connector calls, and `scripts/artifact_backup.py` reads the results from this session's transcript, saves them, and prints which calls are still missing.
 
